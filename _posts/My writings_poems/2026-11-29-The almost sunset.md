@@ -13,7 +13,8 @@ tags:								#标签
 ---
 I watched an almost sunset, but I also got the rainbow clouds. \
 I didn't go for anything. I just went there. \
-I got on the boat. By chance, they played the first Spanish song I had listened to. Then I saw the rainbow clouds and the sunset. \
+I got on the boat. By chance, they played the first Spanish song I had listened to. \
+Then I saw the rainbow clouds and the sunset. \
 I think I got my answers.
 
 ##### Background of the poem 背景:
