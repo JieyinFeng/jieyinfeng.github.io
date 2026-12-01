@@ -19,7 +19,7 @@ I almost buried myself last night.\
 I'm dumping all the dust in a vase and moving on.
 
 ##### Background of the poem 背景:
-My friend sent me part of the lyrics from Glen Hansard's song <Sleeping>. Actually, that's my favourite song of his. I know the lyrics very well. I sort of recognised it, but I wasn't sure. I was undergoing some small breakdowns due to waiting for my Spanish visa. So I replied to my friend with those two sentences. My friend said these two sentences are very powerful and they look like lyrics or poems. I said, yup, I wrote them. So, they are here now.
+My friend sent me part of the lyrics from Glen Hansard's song Sleeping. Actually, that's my favourite song of his. I know the lyrics very well. I sort of recognised it, but I wasn't sure. I was undergoing some small breakdowns due to waiting for my Spanish visa. So I replied to my friend with those two sentences. My friend said these two sentences are very powerful and they look like lyrics or poems. I said, yup, I wrote them. So, they are here now.
 
 
 
