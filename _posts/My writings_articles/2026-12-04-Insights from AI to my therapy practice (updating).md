@@ -1,6 +1,6 @@
 ---
 layout:     post   				    # 使用的布局（不需要改）
-title:    Insights from AI to my therapy practice	# 标题  
+title:    Insights from AI to my therapy practice (updating)	# 标题  
 subtitle:   #副标题
 date:       2026-12-04			# 时间
 author:     Jieyin Feng				# 作者 
