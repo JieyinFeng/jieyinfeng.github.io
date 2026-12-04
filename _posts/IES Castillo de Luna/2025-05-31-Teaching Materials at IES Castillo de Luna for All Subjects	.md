@@ -11,18 +11,10 @@ tags:								#标签
     - Teaching in Spain 
     - IES Castillo de Luna
     - Bilingual Program
-    - CERT B2 Test preparation class
-    - Math classes
-    - Geography & History Classes
-    - Holiday Classes
-    - Theme Classes
-    - Spanish History Classes
-    - Chemistry Classes
-    - Technology classes
-    - Chinese Culture & History
-    - Physics Classes
-    - Physical Education Classes (P.E.)
-    
+    - Teaching in Young Learners
+    - CLIL teaching
+    - Teaching English
+     
 ---
 
 ### About Me and My work at IES Castillo de Luna
