@@ -9,7 +9,7 @@ catalog: true 						# 是否归档
 tags:								#标签
     - Life in Spain 
     - My writings_poems
-    - My writings
+    
 ---
 I watched an almost sunset, but I also got the rainbow clouds. \
 I didn't go for anything. I just went there. \
