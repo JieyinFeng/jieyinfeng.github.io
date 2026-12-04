@@ -11,9 +11,10 @@ tags:								#标签
     - Teaching in Spain 
     - CEIP REY JUAN CARLOS I & CEIP EL GARBANZAL
     - Bilingual Program
-    - Primary school
-    - kindergarten
-    - English classes
+    - Teaching Young Learners
+    - Teaching English
+    - Teaching in primary school
+    - Teaching in Kindergarten
 ---
 
 ### About Me and My work at CEIP REY JUAN CARLOS I & CEIP EL GARBANZAL
