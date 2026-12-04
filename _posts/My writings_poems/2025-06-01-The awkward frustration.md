@@ -11,7 +11,14 @@ tags:								#标签
     - My writings_poems
 
 ---
-
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%;">
+  <iframe
+    src="https://www.youtube.com/embed/cIWWGLapfjE"
+    title="YouTube video player"
+    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+    allowfullscreen>
+  </iframe>
+</div>
 I used SUNO to generate the song for it. Then I used my videos and pictures to make this video. It is now available here:
 [![Video: The awkward frustration](https://img.youtube.com/vi/cIWWGLapfjE/maxresdefault.jpg)](https://youtu.be/cIWWGLapfjE)
 
