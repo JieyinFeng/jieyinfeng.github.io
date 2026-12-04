@@ -13,7 +13,7 @@ tags:								#标签
 ---
 
 I used SUNO to generate the song for it. Then I used my videos and pictures to make this video. It is now available here:
-[![Video: The awkward frustraion](the awkward frustration .jpg)](https://youtu.be/apbbvTXwju4)
+[![Video: The awkward frustraion](the awkward frustration .jpg)](https://youtu.be/cIWWGLapfjE)
 
 
 The off-key choir,\
