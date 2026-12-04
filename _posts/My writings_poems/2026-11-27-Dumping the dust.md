@@ -9,7 +9,7 @@ catalog: true 						# 是否归档
 tags:								#标签
     - Life in Spain
     - My writings_poems
-    - My writings
+    
 ---
 "I'm not listening for signals.\
 It's all dust now on the shelf.\
