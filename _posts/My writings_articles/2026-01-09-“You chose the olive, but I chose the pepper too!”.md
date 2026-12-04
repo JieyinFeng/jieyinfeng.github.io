@@ -9,7 +9,6 @@ catalog: true 						# 是否归档
 tags:								#标签
     - Life in Spain
     - My writings_articles
-    - My writings
 ---
 
 ### “You chose the olive, but I chose the pepper too!”
