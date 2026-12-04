@@ -11,9 +11,11 @@ tags:								#标签
     - Teaching in Spain 
     - IES Castillo de Luna
     - Bilingual Program
-    - Teaching in Young Learners
+    - Teaching Young Learners
     - CLIL teaching
     - Teaching English
+    - Teaching in middle school
+    - Teaching in high school
      
 ---
 
