@@ -92,6 +92,14 @@ hide-tags: true
 
 <script>
   document.addEventListener("DOMContentLoaded", function() {
+    // 1. Ensure sidebar-container is directly inside the main .row next to postlist-container
+    var postList = document.querySelector(".postlist-container");
+    var sidebar = document.querySelector(".sidebar-container");
+    if (postList && sidebar && postList.parentElement !== sidebar.parentElement) {
+      postList.parentElement.appendChild(sidebar);
+    }
+
+    // 2. Populate the Catalog links from your Forest Green h5 main titles
     var catalogBody = document.querySelector(".catalog-body");
     var headings = document.querySelectorAll(".postlist-container h5");
     if (catalogBody && headings.length > 0) {
@@ -110,6 +118,7 @@ hide-tags: true
     }
   });
 </script>
+
 
    
 
