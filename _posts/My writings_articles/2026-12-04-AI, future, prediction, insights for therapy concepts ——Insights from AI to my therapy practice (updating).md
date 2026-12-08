@@ -1,6 +1,6 @@
 ---
 layout:     post   				    # 使用的布局（不需要改）
-title:   AI, future, prediction, insights for therapy concepts  —— Insights from AI to my therapy practice (updating)	# 标题  
+title:   AI, future, prediction, insights for therapy concepts  —— Insights from AI to my therapy practice 	# 标题  
 subtitle:   #副标题
 date:       2026-12-04			# 时间
 author:     Jieyin Feng				# 作者 
@@ -10,12 +10,6 @@ tags:								#标签
     - Psychotherapy work
     - My writings_articles
 ---
-
-This article is being updated.\
-I update it as I write along. \
-I started to put all these together from September 2026 after my CPD training in 2026. \
-It feels good to drop things down while the world is changing chaotically.
-
 
 #### AI, future, prediction, insights for therapy concepts
 
