@@ -24,7 +24,7 @@ layout: default
 
 <!-- NO SIDEBAR -->
     <!-- PostList Container -->
-            <div class="col-lg-16 col-lg-offset-0 col-md-16 col-md-offset-0 postlist-container">
+            <div class="col-lg-16 col-lg-offset-0 col-md-16 col-md-offset-0 postlist-container post-container">
                 {{ content }}
             </div>
     <!-- Sidebar Container -->
@@ -34,13 +34,12 @@ layout: default
                 sidebar-container">
 
                 <!-- Featured Tags -->
-                {% if site.featured-tags %}
+                {% if site.featured-tags and page.hide-tags != true %}
                 <section>
-                    <!-- no hr -->
                     <h5><a href="{{'/tags/' | prepend: site.baseurl }}">FEATURED TAGS</a></h5>
                     <div class="tags">
         				{% for tag in site.tags %}
-                            {% if tag[1].size > {{site.featured-condition-size}} %}
+                            {% if tag[1].size > site.featured-condition-size %}
                 				<a href="{{ site.baseurl }}/tags/#{{ tag[0] }}" title="{{ tag[0] }}" rel="{{ tag[1].size }}">
                                     {{ tag[0] }}
                                 </a>
@@ -65,7 +64,7 @@ layout: default
 
 <!-- USE SIDEBAR -->
     <!-- PostList Container -->
-            <div class="
+    		<div class="
                 col-lg-9 col-lg-offset-0
                 col-md-9 col-md-offset-0
                 col-sm-12
@@ -73,8 +72,8 @@ layout: default
                 postlist-container
                 post-container
             ">
-                {{ content }}
-            </div>
+    			{{ content }}
+    		</div>
     <!-- Sidebar Container -->
             <div class="
                 col-lg-3 col-lg-offset-0
@@ -83,7 +82,7 @@ layout: default
                 col-xs-12
                 sidebar-container
             ">
-                <!-- Catalog (Shows when catalog: true is in page YAML) -->
+                <!-- Catalog -->
                 {% if page.catalog %}
                 <section class="visible-md visible-lg">
                     <hr>
@@ -94,14 +93,14 @@ layout: default
                 </section>
                 {% endif %}
 
-                <!-- Featured Tags (Only shows if hide-tags is NOT true in page YAML) -->
+                <!-- Featured Tags -->
                 {% if site.featured-tags and page.hide-tags != true %}
                 <section>
                     <hr class="hidden-sm hidden-xs">
                     <h5><a href="{{'/tags/' | prepend: site.baseurl }}">FEATURED TAGS</a></h5>
                     <div class="tags">
                         {% for tag in site.tags %}
-                            {% if tag[1].size > {{site.featured-condition-size}} %}
+                            {% if tag[1].size > site.featured-condition-size %}
                                 <a href="{{ site.baseurl }}/tags/#{{ tag[0] }}" title="{{ tag[0] }}" rel="{{ tag[1].size }}">
                                     {{ tag[0] }}
                                 </a>
@@ -135,20 +134,19 @@ layout: default
                                 </a>
                             </li>
                             {% endif %}
-                            <!-- add jianshu add target = "_blank" to <a> by BY -->
                             {% if site.jianshu_username %}
                             <li>
-                                <a target="_blank" href="https://www.jianshu.com/u/{{ site.jianshu_username }}">
+                                <a target="_blank" href="https://jianshu.com{{ site.jianshu_username }}">
                                     <span class="fa-stack fa-lg">
                                         <i class="fa fa-circle fa-stack-2x"></i>
-                                        <i class="fa  fa-stack-1x fa-inverse">简</i>
+                                        <i class="fa fa-stack-1x fa-inverse">简</i>
                                     </span>
                                 </a>
                             </li>
                             {% endif %}
                             {% if site.twitter_username %}
                             <li>
-                                <a href="https://twitter.com/{{ site.twitter_username }}">
+                                <a href="https://twitter.com{{ site.twitter_username }}">
                                     <span class="fa-stack fa-lg">
                                         <i class="fa fa-circle fa-stack-2x"></i>
                                         <i class="fa fa-twitter fa-stack-1x fa-inverse"></i>
@@ -158,17 +156,17 @@ layout: default
                             {% endif %}
                             {% if site.zhihu_username %}
                             <li>
-                                <a target="_blank" href="https://www.zhihu.com/people/{{ site.zhihu_username }}">
+                                <a target="_blank" href="https://zhihu.com{{ site.zhihu_username }}">
                                     <span class="fa-stack fa-lg">
                                         <i class="fa fa-circle fa-stack-2x"></i>
-                                        <i class="fa  fa-stack-1x fa-inverse">知</i>
+                                        <i class="fa fa-stack-1x fa-inverse">知</i>
                                     </span>
                                 </a>
                             </li>
                             {% endif %}
                             {% if site.weibo_username %}
                             <li>
-                                <a target="_blank" href="http://weibo.com/{{ site.weibo_username }}">
+                                <a target="_blank" href="http://weibo.com{{ site.weibo_username }}">
                                     <span class="fa-stack fa-lg">
                                         <i class="fa fa-circle fa-stack-2x"></i>
                                         <i class="fa fa-weibo fa-stack-1x fa-inverse"></i>
@@ -178,7 +176,7 @@ layout: default
                             {% endif %}
                             {% if site.facebook_username %}
                             <li>
-                                <a target="_blank" href="https://www.facebook.com/{{ site.facebook_username }}">
+                                <a target="_blank" href="https://facebook.com{{ site.facebook_username }}">
                                     <span class="fa-stack fa-lg">
                                         <i class="fa fa-circle fa-stack-2x"></i>
                                         <i class="fa fa-facebook fa-stack-1x fa-inverse"></i>
@@ -188,4 +186,33 @@ layout: default
                             {% endif %}
                             {% if site.github_username %}
                             <li>
-                                <a target="_blank" href="https://github.com/{{ site.github_usern
+                                <a target="_blank" href="https://github.com{{ site.github_username }}">
+                                    <span class="fa-stack fa-lg">
+                                        <i class="fa fa-circle fa-stack-2x"></i>
+                                        <i class="fa fa-github fa-stack-1x fa-inverse"></i>
+                                    </span>
+                                </a>
+                            </li>
+                            {% endif %}
+                            {% if site.linkedin_username %}
+                            <li>
+                                <a target="_blank" href="https://linkedin.com{{ site.linkedin_username }}">
+                                    <span class="fa-stack fa-lg">
+                                        <i class="fa fa-circle fa-stack-2x"></i>
+                                        <i class="fa fa-linkedin fa-stack-1x fa-inverse"></i>
+                                    </span>
+                                </a>
+                            </li>
+                            {% endif %}
+                        </ul>
+                        {% if site.email %}
+                            <p>✉ {{site.email}}</p>
+                        {% endif %}
+                    </div>
+                </section>
+
+                <!-- Friends Blog -->
+                {% if site.friends %}
+                <hr>
+                <h5>FRIENDS</h5>
+                <ul class="list-inline">
