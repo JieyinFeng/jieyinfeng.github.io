@@ -5,6 +5,47 @@ description: "<br />Hello, I am Jieyin~ My second job is teaching English and Ch
 header-img: "img/img4.jpg"
 ---
 <style>
+  /* 1. Hide ONLY the Featured Tags list & its heading (keeps Catalog and About Me) */
+  .sidebar-container .tags,
+  .sidebar-container h5:has(+ .tags) {
+    display: none !important;
+  }
+
+  /* 2. Make the layout wide enough so the sidebar sits side-by-side cleanly */
+  @media (min-width: 992px) {
+    body > .container,
+    article > .container {
+      width: 94% !important;
+      max-width: 1380px !important;
+    }
+    .post-container {
+      width: 70% !important;
+      float: left !important;
+      padding-right: 35px !important;
+      box-sizing: border-box !important;
+    }
+    .sidebar-container {
+      width: 28% !important;
+      float: right !important;
+      padding-left: 15px !important;
+      margin-top: 0 !important;
+      box-sizing: border-box !important;
+    }
+  }
+
+  /* 3. Colors: Pure Black body text + Cobalt Blue main titles */
+  .post-container {
+    color: #000000 !important;
+  }
+  .post-container h5 {
+    color: #0D47A1 !important;
+  }
+  .post-container h6 {
+    color: #000000 !important;
+  }
+</style>
+
+<style>
   .post-container h5 {
     color: #B22222 !important; /* Burnt Orange for main section titles */
   }
