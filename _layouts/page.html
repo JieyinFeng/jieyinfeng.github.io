@@ -95,7 +95,7 @@ layout: default
                 {% endif %}
 				
                 <!-- Featured Tags -->
-                {% if site.featured-tags %}
+                {% if site.featured-tags and page.hide-tags != true %}
                 <section>
                     <hr class="hidden-sm hidden-xs">
                     <h5><a href="{{'/tags/' | prepend: site.baseurl }}">FEATURED TAGS</a></h5>
