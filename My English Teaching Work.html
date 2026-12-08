@@ -8,7 +8,7 @@ hide-tags: true
 ---
 
 <style>
-  /* 1. Force side-by-side layout on desktop so Catalog & About Me stay on the right */
+  /* 1. Side-by-side layout on desktop */
   @media (min-width: 992px) {
     .container {
       width: 94% !important;
@@ -24,7 +24,7 @@ hide-tags: true
       display: none !important;
     }
     .postlist-container {
-      width: 71% !important;
+      width: 70% !important;
       margin-left: 0 !important;
       padding-right: 35px !important;
       float: none !important;
@@ -37,47 +37,63 @@ hide-tags: true
       float: none !important;
     }
     .sidebar-container {
-      width: 26% !important;
+      width: 28% !important;
       margin-left: 0 !important;
       margin-top: 0 !important;
       padding-left: 15px !important;
       float: none !important;
       box-sizing: border-box !important;
-      position: sticky !important;
-      top: 80px !important;
+      position: relative !important;
+      top: auto !important;
     }
   }
 
-  /* 2. Keep Catalog inside the right sidebar & style its links */
-  .sidebar-container .side-catalog {
+  /* 2. Full-length Catalog inside the right sidebar (no short height cap) */
+  .sidebar-container .side-catalog,
+  .sidebar-container .catalog-body {
     position: relative !important;
     top: auto !important;
     left: auto !important;
     right: auto !important;
     width: 100% !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
     margin: 0 !important;
     padding: 0 !important;
   }
   .sidebar-container .catalog-body {
     list-style: none !important;
-    padding-left: 0 !important;
-    margin-top: 10px !important;
+    margin-top: 12px !important;
   }
-  .sidebar-container .catalog-body li {
-    margin-bottom: 8px !important;
+  .sidebar-container .catalog-body li.cat-h5 {
+    margin-top: 14px !important;
+    margin-bottom: 6px !important;
+    line-height: 1.45 !important;
+  }
+  .sidebar-container .catalog-body li.cat-h5 a {
+    color: #228B22 !important;
+    font-weight: 700 !important;
+    font-size: 14px !important;
+    text-decoration: none !important;
+  }
+  .sidebar-container .catalog-body li.cat-h6 {
+    padding-left: 14px !important;
+    margin-bottom: 6px !important;
     line-height: 1.4 !important;
   }
-  .sidebar-container .catalog-body li a {
+  .sidebar-container .catalog-body li.cat-h6 a {
     color: #444444 !important;
-    font-size: 13px !important;
+    font-weight: 400 !important;
+    font-size: 12.5px !important;
     text-decoration: none !important;
   }
   .sidebar-container .catalog-body li a:hover {
     color: #228B22 !important;
-    font-weight: bold !important;
+    text-decoration: underline !important;
   }
 
-  /* 3. Colors: Pure Black body text + Forest Green (#228B22) main titles */
+  /* 3. Main page colors: Pure Black body text + Forest Green (#228B22) main titles */
   .post-container {
     color: #000000 !important;
   }
@@ -92,16 +108,16 @@ hide-tags: true
 
 <script>
   document.addEventListener("DOMContentLoaded", function() {
-    // 1. Ensure sidebar-container is directly inside the main .row next to postlist-container
+    // Keep sidebar aligned next to postlist-container
     var postList = document.querySelector(".postlist-container");
     var sidebar = document.querySelector(".sidebar-container");
     if (postList && sidebar && postList.parentElement !== sidebar.parentElement) {
       postList.parentElement.appendChild(sidebar);
     }
 
-    // 2. Populate the Catalog links from your Forest Green h5 main titles
+    // Build full Catalog with both h5 main titles and h6 subheadings
     var catalogBody = document.querySelector(".catalog-body");
-    var headings = document.querySelectorAll(".postlist-container h5");
+    var headings = document.querySelectorAll(".postlist-container h5, .postlist-container h6");
     if (catalogBody && headings.length > 0) {
       catalogBody.innerHTML = "";
       headings.forEach(function(h, idx) {
@@ -109,6 +125,9 @@ hide-tags: true
           h.id = "section-" + (idx + 1);
         }
         var li = document.createElement("li");
+        var isH6 = h.tagName.toLowerCase() === "h6";
+        li.className = isH6 ? "cat-h6" : "cat-h5";
+
         var a = document.createElement("a");
         a.href = "#" + h.id;
         a.textContent = h.textContent.trim();
@@ -118,6 +137,7 @@ hide-tags: true
     }
   });
 </script>
+
 
 
    
@@ -180,7 +200,7 @@ Research topic: Neuromechanism of facial expression recognition (PI: AP. Sutao S
 (GPA 4.08, Graduated with Honours, National Scholarship Recipient with Honours)<br />
 
 __________________________________________________________________________________________________
-<h5>ENGLISH TEACHING EXPERIENCE IN THE CLASSROOM (Total 960 hours, December 2026)</h5>
+<h5> CLASSROOM TEACHING (Total 960 hours, December 2026)</h5>
 <h6>10/2025 - 05/2026  CEIP REY JUAN CARLOS I, Spain, English teacher, classroom lessons (448 hrs) (Director: Antonia Sánchez Cortado; Coordinator: Patricia Ros Mulero) </h6>
 (1) Assist in teaching General English in the bilingual program <br />
 (2) Spanish primary school students from 6 to 11 years old; CEFR levels A1 to B1 <br />
@@ -195,7 +215,7 @@ ________________________________________________________________________________
 (3) Approach: task-based, language skills-focused, group activities, student-centred & communicative approach<br />
 (4) Materials: according to the subject materials & task-based design<br />
 __________________________________________________________________________________________________
-<h5>ENGLISH TEACHING EXPERIENCE ONLINE ONE-TO-ONE (Total 2991 hours, December 2026)</h5>
+<h5> ONLINE 1-1 TEACHING (Total 2991 hours, December 2026)</h5>
 <h6>09/2026 - present English teacher at The Turner Learning Centre, France/Greece (101 hrs)</h6>
 (1) Teaching Cambridge exam preparation.<br />
 (2) Students: French teenagers from 15 years old; CEFR Level B1, for the FCE B2.<br />
