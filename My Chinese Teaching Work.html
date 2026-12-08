@@ -3,64 +3,120 @@ layout: page
 title: "Teaching Chinese"
 description: "<br />Hello, I am Jieyin~ My second job is teaching English and Chinese as a second language teacher.<br /> <br />Hello, 我是结茵~ 我的副业是一名语言教师，教学英语和汉语。"
 header-img: "img/img4.jpg"
+catalog: true
+hide-tags: true
 ---
 <style>
-  /* 1. Hide ONLY the Featured Tags list & its heading (keeps Catalog and About Me) */
-  .sidebar-container .tags,
-  .sidebar-container h5:has(+ .tags) {
-    display: none !important;
-  }
-
-  /* 2. Make the layout wide enough so the sidebar sits side-by-side cleanly */
+  /* 1. Force side-by-side layout on desktop so Catalog & About Me stay on the right */
   @media (min-width: 992px) {
-    body > .container,
-    article > .container {
+    .container {
       width: 94% !important;
-      max-width: 1380px !important;
+      max-width: 1400px !important;
     }
-    .post-container {
-      width: 70% !important;
-      float: left !important;
+    .container > .row {
+      display: flex !important;
+      align-items: flex-start !important;
+      justify-content: space-between !important;
+    }
+    .container > .row:before,
+    .container > .row:after {
+      display: none !important;
+    }
+    .postlist-container {
+      width: 71% !important;
+      margin-left: 0 !important;
       padding-right: 35px !important;
+      float: none !important;
       box-sizing: border-box !important;
+    }
+    .postlist-container .zh.post-container {
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      float: none !important;
     }
     .sidebar-container {
-      width: 28% !important;
-      float: right !important;
-      padding-left: 15px !important;
+      width: 26% !important;
+      margin-left: 0 !important;
       margin-top: 0 !important;
+      padding-left: 15px !important;
+      float: none !important;
       box-sizing: border-box !important;
+      position: sticky !important;
+      top: 80px !important;
     }
   }
 
-  /* 3. Colors: Pure Black body text + Cobalt Blue main titles */
+  /* 2. Keep Catalog inside the right sidebar & style its links */
+  .sidebar-container .side-catalog {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .sidebar-container .catalog-body {
+    list-style: none !important;
+    padding-left: 0 !important;
+    margin-top: 10px !important;
+  }
+  .sidebar-container .catalog-body li {
+    margin-bottom: 8px !important;
+    line-height: 1.4 !important;
+  }
+  .sidebar-container .catalog-body li a {
+    color: #444444 !important;
+    font-size: 13px !important;
+    text-decoration: none !important;
+  }
+  .sidebar-container .catalog-body li a:hover {
+    color: #228B22 !important;
+    font-weight: bold !important;
+  }
+
+  /* 3. Colors: Pure Black body text + Forest Green (#228B22) main titles */
   .post-container {
     color: #000000 !important;
   }
   .post-container h5 {
-    color: #0D47A1 !important;
+    color: #228B22 !important;
+    margin-top: 28px !important;
   }
   .post-container h6 {
     color: #000000 !important;
   }
 </style>
 
-<style>
-  .post-container h5 {
-    color: #B22222 !important; /* Burnt Orange for main section titles */
-  }
-  .post-container h6 {
-    color: #000000 !important; /* Pure Black for subheadings */
-  }
-</style>
-<!-- Language Selector -->
-<!-- <select class="sel-lang" onchange= "onLanChange(this.options[this.options.selectedIndex].value)">
-    <option value="0" selected> 中文 Chinese </option>
-    <option value="1"> 英文 English </option>
-</select> -->
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    // 1. Ensure sidebar-container is directly inside the main .row next to postlist-container
+    var postList = document.querySelector(".postlist-container");
+    var sidebar = document.querySelector(".sidebar-container");
+    if (postList && sidebar && postList.parentElement !== sidebar.parentElement) {
+      postList.parentElement.appendChild(sidebar);
+    }
 
-<!-- Chinese Version -->
-<div class="zh post-container">
+    // 2. Populate the Catalog links from your Forest Green h5 main titles
+    var catalogBody = document.querySelector(".catalog-body");
+    var headings = document.querySelectorAll(".postlist-container h5");
+    if (catalogBody && headings.length > 0) {
+      catalogBody.innerHTML = "";
+      headings.forEach(function(h, idx) {
+        if (!h.id) {
+          h.id = "section-" + (idx + 1);
+        }
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = "#" + h.id;
+        a.textContent = h.textContent.trim();
+        li.appendChild(a);
+        catalogBody.appendChild(li);
+      });
+    }
+  });
+</script>
    
 
 <h5>ABOUT MY LESSONS</h5>
