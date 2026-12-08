@@ -13,18 +13,24 @@ hide-tags: true
     display: none !important;
   }
 
-  /* 2. Force side-by-side columns by removing Bootstrap's left offset */
+  /* 2. Force side-by-side columns without shrinking inner .zh.post-container */
   @media (min-width: 992px) {
     .container {
       width: 94% !important;
       max-width: 1400px !important;
     }
-    .post-container {
+    .postlist-container.post-container {
       width: 70% !important;
       margin-left: 0 !important;
       float: left !important;
       padding-right: 35px !important;
       box-sizing: border-box !important;
+    }
+    .postlist-container .zh.post-container {
+      width: 100% !important;
+      float: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
     }
     .sidebar-container {
       width: 28% !important;
@@ -36,7 +42,26 @@ hide-tags: true
     }
   }
 
-  /* 3. Colors: Pure Black body text + Cobalt Blue main titles */
+  /* 3. Lock Catalog inside the right sidebar instead of floating in the middle */
+  .sidebar-container .side-catalog {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .sidebar-container .side-catalog .catalog-body {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-left: 0;
+  }
+  .catalog-body .h6_nav {
+    display: none !important;
+  }
+
+  /* 4. Colors: Pure Black body text + Cobalt Blue main titles */
   .post-container {
     color: #000000 !important;
   }
@@ -47,19 +72,6 @@ hide-tags: true
     color: #000000 !important;
   }
 </style>
-
-
-<!-- Your HTML content starts below the second --- -->
-
-<style>
-  .post-container h5 {
-    color: #228B22 !important; /* Burnt Orange for main section titles */
-  }
-  .post-container h6 {
-    color: #000000 !important; /* Pure Black for subheadings */
-  }
-</style>
-
 
 <!-- Language Selector -->
 <!-- <select class="sel-lang" onchange= "onLanChange(this.options[this.options.selectedIndex].value)">
