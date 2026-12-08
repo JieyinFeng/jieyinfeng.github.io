@@ -6,30 +6,31 @@ header-img: "img/img2.jpg"
 catalog: true
 ---
 <style>
-  /* 1. Hide ONLY the Featured Tags list & its heading (keeps Catalog and About Me) */
+  /* 1. Hide ONLY Featured Tags (keeps Catalog and About Me) */
   .sidebar-container .tags,
   .sidebar-container h5:has(+ .tags) {
     display: none !important;
   }
 
-  /* 2. Make the layout wide enough so the sidebar sits side-by-side cleanly */
+  /* 2. Force side-by-side columns by removing Bootstrap's left offset */
   @media (min-width: 992px) {
-    body > .container,
-    article > .container {
+    .container {
       width: 94% !important;
-      max-width: 1380px !important;
+      max-width: 1400px !important;
     }
     .post-container {
       width: 70% !important;
+      margin-left: 0 !important;
       float: left !important;
       padding-right: 35px !important;
       box-sizing: border-box !important;
     }
     .sidebar-container {
       width: 28% !important;
+      margin-left: 0 !important;
+      margin-top: 0 !important;
       float: right !important;
       padding-left: 15px !important;
-      margin-top: 0 !important;
       box-sizing: border-box !important;
     }
   }
@@ -45,6 +46,7 @@ catalog: true
     color: #000000 !important;
   }
 </style>
+
 
 <!-- Your HTML content starts below the second --- -->
 
