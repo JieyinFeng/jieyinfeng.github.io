@@ -11,12 +11,6 @@ tags:								#标签
     - My writings_articles
 ---
 
-This article is being updated.\
-I update it as I write along. \
-I started to put all these together from September 2026 after my CPD training in 2026. \
-It feels good to drop things down while the world is changing chaotically.
-
-
 
 #### AI generation: are we moving forward or going backwards?
 ”If Bill Gates had been born, …….”\
