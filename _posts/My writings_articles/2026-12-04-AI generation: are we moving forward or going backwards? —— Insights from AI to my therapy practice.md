@@ -3,7 +3,7 @@ layout:     post   				    # 使用的布局（不需要改）
 title:   AI generation: are we moving forward or going backwards? —— Insights from AI to my therapy practice	# 标题  
 subtitle:   #副标题
 date:       2026-12-04			# 时间
-author:     Jieyin Feng				# 作者 
+author:     Jieyin Feng				# 作者  
 header-img: img/post-bg-2015.jpg 	#这篇文章标题背景图片
 catalog: true 						# 是否归档
 tags:								#标签
