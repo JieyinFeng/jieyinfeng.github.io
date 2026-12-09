@@ -5,7 +5,7 @@ description: "Hello! I am Jieyin. Welcome to my blog!"
 header-img: "img/tagbg1.jpg"
 ---
 <style>
-  /* Side-by-side sidebar layout matching the homepage */
+  /* Side-by-side sidebar layout matching your homepage */
   @media (min-width: 992px) {
     .container {
       width: 94% !important;
@@ -13,6 +13,7 @@ header-img: "img/tagbg1.jpg"
     }
     .container > .row {
       display: flex !important;
+      flex-wrap: wrap !important;
       align-items: flex-start !important;
       justify-content: space-between !important;
     }
@@ -42,17 +43,18 @@ header-img: "img/tagbg1.jpg"
       box-sizing: border-box !important;
     }
   }
-</style>
 
-<script>
-  document.addEventListener("DOMContentLoaded", function() {
-    var postList = document.querySelector(".postlist-container");
-    var sidebar = document.querySelector(".sidebar-container");
-    if (postList && sidebar && postList.parentElement !== sidebar.parentElement) {
-      postList.parentElement.appendChild(sidebar);
-    }
-  });
-</script>
+  /* Keep the copyright footer cleanly centered underneath the entire page */
+  footer {
+    clear: both !important;
+    display: block !important;
+    width: 100% !important;
+    margin-top: 50px !important;
+    padding-top: 25px !important;
+    border-top: 1px solid #eeeeee !important;
+    text-align: center !important;
+  }
+</style>
 
 
 <!-- Language Selector -->
