@@ -5,6 +5,187 @@ description: Stay authentic, stay curious, stay healthy.
 header-img: "img/headbg.jpg"
 ---
 
+<style>
+  /* Hide the cluttered top tag cloud so the 3 clean theme cards stand out */
+  #tag_cloud {
+    display: none !important;
+  }
+
+  /* 1. Side-by-side layout on desktop */
+  @media (min-width: 992px) {
+    .tags-page-wrapper {
+      display: flex !important;
+      align-items: flex-start !important;
+      justify-content: space-between !important;
+      width: 94% !important;
+      max-width: 1400px !important;
+      margin: 0 auto !important;
+    }
+    .tags-main-col {
+      width: 70% !important;
+      padding-right: 35px !important;
+      box-sizing: border-box !important;
+    }
+    .tags-sidebar-col {
+      width: 28% !important;
+      padding-left: 15px !important;
+      box-sizing: border-box !important;
+      position: sticky !important;
+      top: 80px !important;
+      max-height: calc(100vh - 100px) !important;
+      overflow-y: auto !important;
+    }
+  }
+
+  /* 2. Left-Hand Theme Group Cards (Compact by default; expands on hover or click) */
+  .theme-group-box {
+    margin-bottom: 24px !important;
+    padding: 20px 26px !important;
+    background: #fafafa !important;
+    border-radius: 8px !important;
+    border-left: 5px solid #0D47A1 !important;
+    transition: box-shadow 0.25s ease, background-color 0.25s ease !important;
+  }
+  .theme-group-box:hover {
+    background: #ffffff !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06) !important;
+  }
+  .theme-group-box.theme-writing { border-left-color: #B22222 !important; }
+  .theme-group-box.theme-therapy { border-left-color: #0D47A1 !important; }
+  .theme-group-box.theme-teaching { border-left-color: #228B22 !important; }
+
+  .theme-group-title {
+    font-size: 21px !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    cursor: pointer !important;
+  }
+  .theme-group-title::after {
+    content: "▸" !important;
+    font-size: 16px !important;
+    transition: transform 0.25s ease !important;
+  }
+  .theme-group-box:hover .theme-group-title::after,
+  .theme-group-box.is-open .theme-group-title::after {
+    transform: rotate(90deg) !important;
+  }
+  .theme-writing .theme-group-title { color: #B22222 !important; }
+  .theme-therapy .theme-group-title { color: #0D47A1 !important; }
+  .theme-teaching .theme-group-title { color: #228B22 !important; }
+
+  /* Inner container of left-hand cards: hidden until hover or click */
+  .theme-group-content {
+    max-height: 0 !important;
+    opacity: 0 !important;
+    overflow: hidden !important;
+    transition: max-height 0.45s ease, opacity 0.3s ease, margin-top 0.3s ease !important;
+  }
+  .theme-group-box:hover .theme-group-content,
+  .theme-group-box.is-open .theme-group-content {
+    max-height: 4000px !important;
+    opacity: 1 !important;
+    margin-top: 18px !important;
+    padding-top: 14px !important;
+    border-top: 1px solid #e6e6e6 !important;
+  }
+
+  /* 3. Individual Tag Subsections inside each Theme */
+  .one-tag-list {
+    margin-bottom: 22px !important;
+  }
+  .one-tag-list .tag-text {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: #333333 !important;
+  }
+  .one-tag-list h2,
+  .one-tag-list .post-title {
+    font-size: 15.5px !important;
+    font-weight: 400 !important;
+    color: #000000 !important;
+    margin: 8px 0 !important;
+  }
+  .one-tag-list .post-preview a:hover .post-title,
+  .one-tag-list h2:hover {
+    text-decoration: underline !important;
+  }
+
+  /* 4. Right-Hand Catalog (Hover to reveal sub-tags) */
+  .tags-sidebar-col h5 {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px !important;
+    color: #808080 !important;
+    margin-top: 0 !important;
+    margin-bottom: 14px !important;
+    padding-bottom: 8px !important;
+    border-bottom: 1px solid #eeeeee !important;
+  }
+
+  .catalog-hover-group {
+    margin-bottom: 10px !important;
+    padding: 8px 10px !important;
+    border-radius: 6px !important;
+    transition: background-color 0.2s ease !important;
+  }
+  .catalog-hover-group:hover {
+    background-color: #f4f6f8 !important;
+  }
+
+  .tags-catalog-theme {
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+  }
+  .tags-catalog-theme::after {
+    content: "▸" !important;
+    font-size: 12px !important;
+    transition: transform 0.25s ease !important;
+  }
+  .catalog-hover-group:hover .tags-catalog-theme::after {
+    transform: rotate(90deg) !important;
+  }
+  .tags-catalog-theme.cat-writing { color: #B22222 !important; }
+  .tags-catalog-theme.cat-therapy { color: #0D47A1 !important; }
+  .tags-catalog-theme.cat-teaching { color: #228B22 !important; }
+
+  .tags-catalog-sublist {
+    list-style: none !important;
+    padding-left: 12px !important;
+    margin: 0 !important;
+    max-height: 0 !important;
+    opacity: 0 !important;
+    overflow: hidden !important;
+    transition: max-height 0.35s ease, opacity 0.25s ease, margin-top 0.25s ease !important;
+  }
+  .catalog-hover-group:hover .tags-catalog-sublist {
+    max-height: 500px !important;
+    opacity: 1 !important;
+    margin-top: 8px !important;
+  }
+  .tags-catalog-sublist li {
+    margin-bottom: 6px !important;
+    line-height: 1.4 !important;
+  }
+  .tags-catalog-sublist li a {
+    color: #444444 !important;
+    font-size: 13px !important;
+    text-decoration: none !important;
+  }
+  .tags-catalog-sublist li a:hover {
+    color: #000000 !important;
+    font-weight: 600 !important;
+    text-decoration: underline !important;
+  }
+</style>
+
 <!-- Page Header -->
 <header class="intro-header" style="background-image: url('{{ site.baseurl }}/{% if page.header-img %}{{ page.header-img }}{% else %}{{ site.header-img }}{% endif %}')">
     <div class="container">
@@ -30,12 +211,6 @@ header-img: "img/headbg.jpg"
 				{% endfor %}
 			</div>
 
-            <!--<blockquote class="tag-comments">
-                标签命名规范：
-                    <li>行业观察、职位、公司优先使用中文</li>
-                    <li>外国产品、术语优先使用英文</li>
-            </blockquote>-->
-
             <!-- 标签列表 -->
 			{% for tag in site.tags %}
 			<div class="one-tag-list">
@@ -43,10 +218,6 @@ header-img: "img/headbg.jpg"
                     <span class="tag-text">{{ tag[0] }}</span>
                 </span>
 				{% for post in tag[1] %}
-				  <!-- <li class="listing-item">
-				  <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
-				  <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
-				  </li> -->
 				 <div class="post-preview">
 				    <a href="{{ post.url | prepend: site.baseurl }}">
 				        <h2 class="post-title">
@@ -58,7 +229,6 @@ header-img: "img/headbg.jpg"
 				        </h3>
 				        {% endif %}
 				    </a>
-				    <!-- <p class="post-meta">{{ post.date | date:"%Y-%m-%d" }}</p> -->
 				</div>
 				<hr>
 				{% endfor %}
@@ -68,3 +238,112 @@ header-img: "img/headbg.jpg"
 		</div>
 	</div>
 </div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    var tagLists = Array.from(document.querySelectorAll(".one-tag-list"));
+    if (!tagLists.length) return;
+
+    var mainCol = tagLists[0].parentElement;
+    var outerRow = mainCol.parentElement;
+
+    outerRow.classList.add("tags-page-wrapper");
+    mainCol.classList.add("tags-main-col");
+    mainCol.classList.remove("col-lg-8", "col-lg-offset-2", "col-md-10", "col-md-offset-1");
+
+    var themes = [
+      {
+        id: "theme-creative-writing",
+        title: "Creative Writing & Reflections",
+        boxClass: "theme-writing",
+        catClass: "cat-writing",
+        keywords: ["writing", "poem", "spanish", "article", "spain"],
+        items: []
+      },
+      {
+        id: "theme-psychotherapy",
+        title: "Psychotherapy & AI Insights",
+        boxClass: "theme-therapy",
+        catClass: "cat-therapy",
+        keywords: ["psychotherapy", "therapy", "ai"],
+        items: []
+      },
+      {
+        id: "theme-teaching",
+        title: "Teaching & Bilingual Materials",
+        boxClass: "theme-teaching",
+        catClass: "cat-teaching",
+        keywords: ["teaching", "bilingual", "clil", "castillo", "garbanzal", "juan carlos", "school", "kindergarten", "young learners"],
+        items: []
+      }
+    ];
+
+    tagLists.forEach(function(group, idx) {
+      var header = group.querySelector(".tag-text, span.fa");
+      var tagName = header ? header.textContent.trim() : "Tag " + (idx + 1);
+      var lower = tagName.toLowerCase();
+
+      // Use clean safe IDs so tags with spaces/special characters jump smoothly
+      var safeId = "tag-item-" + (idx + 1);
+      var sep = group.querySelector(".listing-seperator");
+      if (sep) sep.id = safeId;
+
+      var count = group.querySelectorAll(".post-preview").length;
+      var entry = { element: group, name: tagName, id: safeId, count: count };
+
+      if (themes[1].keywords.some(function(k) { return lower.includes(k); })) {
+        themes[1].items.push(entry);
+      } else if (themes[0].keywords.some(function(k) { return lower.includes(k); })) {
+        themes[0].items.push(entry);
+      } else {
+        themes[2].items.push(entry);
+      }
+    });
+
+    var sidebar = document.createElement("div");
+    sidebar.className = "tags-sidebar-col visible-md visible-lg";
+    sidebar.innerHTML = "<h5>CATALOG</h5>";
+    outerRow.appendChild(sidebar);
+
+    themes.forEach(function(theme) {
+      if (!theme.items.length) return;
+		var box = document.createElement("div");
+box.className = "theme-group-box " + theme.boxClass;
+box.id = theme.id;
+var h3 = document.createElement("h3");
+h3.className = "theme-group-title";
+h3.textContent = theme.title;
+box.appendChild(h3);
+var contentWrap = document.createElement("div");
+contentWrap.className = "theme-group-content";
+var hoverGroup = document.createElement("div");
+hoverGroup.className = "catalog-hover-group";
+var catHeader = document.createElement("a");
+catHeader.href = "#" + theme.id;
+catHeader.className = "tags-catalog-theme " + theme.catClass;
+catHeader.textContent = theme.title;
+hoverGroup.appendChild(catHeader);
+var ul = document.createElement("ul");
+ul.className = "tags-catalog-sublist";
+theme.items.forEach(function(item) {
+contentWrap.appendChild(item.element);
+var li = document.createElement("li");
+var a = document.createElement("a");
+a.href = "#" + item.id;
+a.textContent = item.name + " (" + item.count + ")";
+a.addEventListener("click", function() {
+box.classList.add("is-open");
+});
+li.appendChild(a);
+ul.appendChild(li);
+});
+h3.addEventListener("click", function() {
+box.classList.toggle("is-open");
+});
+box.appendChild(contentWrap);
+hoverGroup.appendChild(ul);
+sidebar.appendChild(hoverGroup);
+mainCol.appendChild(box);
+});
+});
+
