@@ -256,7 +256,14 @@ layout: default
                 </section>
                 {% endif %}
 
-                <!-- Short About -->
+                    <!-- Short About -->
                 <section class="visible-md visible-lg">
                     <hr>
-                    <h5><a href="{{ '/about/' | prepend: site.baseurl }}">ABOUT ME</a></h5>
+                    <h5><a href="{{ '/About%20me/' | prepend: site.baseurl }}">ABOUT ME</a></h5>
+                    <div class="short-about">
+                        <a href="{{ '/About%20me/' | prepend: site.baseurl }}">
+                            <img src="{{ site.baseurl }}/{% if site.sidebar-avatar %}{{ site.sidebar-avatar | remove_first: '/' }}{% else %}img/logo.jpg{% endif %}" alt="Jieyin Feng" style="width: 100%; max-width: 180px; border-radius: 6px; margin-bottom: 12px;" />
+                        </a>
+                        {% if site.sidebar-about-description %}
+                            <p>{{ site.sidebar-about-description }}</p>
+                        {% endif %}
