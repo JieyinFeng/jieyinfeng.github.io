@@ -238,7 +238,6 @@ header-img: "img/headbg.jpg"
 		</div>
 	</div>
 </div>
-
 <script>
   document.addEventListener("DOMContentLoaded", function() {
     var tagLists = Array.from(document.querySelectorAll(".one-tag-list"));
@@ -283,7 +282,6 @@ header-img: "img/headbg.jpg"
       var tagName = header ? header.textContent.trim() : "Tag " + (idx + 1);
       var lower = tagName.toLowerCase();
 
-      // Use clean safe IDs so tags with spaces/special characters jump smoothly
       var safeId = "tag-item-" + (idx + 1);
       var sep = group.querySelector(".listing-seperator");
       if (sep) sep.id = safeId;
@@ -307,43 +305,56 @@ header-img: "img/headbg.jpg"
 
     themes.forEach(function(theme) {
       if (!theme.items.length) return;
-		var box = document.createElement("div");
-box.className = "theme-group-box " + theme.boxClass;
-box.id = theme.id;
-var h3 = document.createElement("h3");
-h3.className = "theme-group-title";
-h3.textContent = theme.title;
-box.appendChild(h3);
-var contentWrap = document.createElement("div");
-contentWrap.className = "theme-group-content";
-var hoverGroup = document.createElement("div");
-hoverGroup.className = "catalog-hover-group";
-var catHeader = document.createElement("a");
-catHeader.href = "#" + theme.id;
-catHeader.className = "tags-catalog-theme " + theme.catClass;
-catHeader.textContent = theme.title;
-hoverGroup.appendChild(catHeader);
-var ul = document.createElement("ul");
-ul.className = "tags-catalog-sublist";
-theme.items.forEach(function(item) {
-contentWrap.appendChild(item.element);
-var li = document.createElement("li");
-var a = document.createElement("a");
-a.href = "#" + item.id;
-a.textContent = item.name + " (" + item.count + ")";
-a.addEventListener("click", function() {
-box.classList.add("is-open");
-});
-li.appendChild(a);
-ul.appendChild(li);
-});
-h3.addEventListener("click", function() {
-box.classList.toggle("is-open");
-});
-box.appendChild(contentWrap);
-hoverGroup.appendChild(ul);
-sidebar.appendChild(hoverGroup);
-mainCol.appendChild(box);
-});
-});
+
+      var box = document.createElement("div");
+      box.className = "theme-group-box " + theme.boxClass;
+      box.id = theme.id;
+
+      var h3 = document.createElement("h3");
+      h3.className = "theme-group-title";
+      h3.textContent = theme.title;
+      box.appendChild(h3);
+
+      var contentWrap = document.createElement("div");
+      contentWrap.className = "theme-group-content";
+
+      var hoverGroup = document.createElement("div");
+      hoverGroup.className = "catalog-hover-group";
+
+      var catHeader = document.createElement("a");
+      catHeader.href = "#" + theme.id;
+      catHeader.className = "tags-catalog-theme " + theme.catClass;
+      catHeader.textContent = theme.title;
+      hoverGroup.appendChild(catHeader);
+
+      var ul = document.createElement("ul");
+      ul.className = "tags-catalog-sublist";
+
+      theme.items.forEach(function(item) {
+        contentWrap.appendChild(item.element);
+
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = "#" + item.id;
+        a.textContent = item.name + " (" + item.count + ")";
+
+        a.addEventListener("click", function() {
+          box.classList.add("is-open");
+        });
+
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+
+      h3.addEventListener("click", function() {
+        box.classList.toggle("is-open");
+      });
+
+      box.appendChild(contentWrap);
+      hoverGroup.appendChild(ul);
+      sidebar.appendChild(hoverGroup);
+      mainCol.appendChild(box);
+    });
+  });
+</script>
 
